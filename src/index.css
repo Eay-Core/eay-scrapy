@@ -1,0 +1,182 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant ascii (&:where(.ascii, .ascii *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  code, pre, kbd, .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* ==========================================================================
+   FULL ASCII TERMINAL THEME MODE (.ascii on <html>)
+   Default palette: Deep Dark Monochrome (#09090B canvas, crisp #F4F4F5 ink).
+   User-configurable via data-ascii-palette="monochrome|amber|ice|phosphor|paper".
+   ========================================================================== */
+html.ascii {
+  color-scheme: dark;
+  --ascii-bg: #09090b;
+  --ascii-surface: #111114;
+  --ascii-hover: #1c1c22;
+  --ascii-ink-strong: #f4f4f5;
+  --ascii-ink: #d4d4d8;
+  --ascii-ink-muted: #9a9aa6;
+  --ascii-ink-faint: #52525b;
+  --ascii-border: rgba(244, 244, 245, 0.28);
+  --ascii-border-subtle: rgba(244, 244, 245, 0.14);
+  --ascii-accent: #f4f4f5;
+  --ascii-accent-ink: #09090b;
+  --ascii-accent-soft: rgba(244, 244, 245, 0.12);
+  --ascii-scanline: rgba(255, 255, 255, 0.022);
+  --ascii-danger: #f87171;
+  --ascii-warning: #fbbf24;
+  --ascii-success: #d4d4d8;
+
+  font-family: var(--font-mono);
+  background-color: var(--ascii-bg);
+  color: var(--ascii-ink);
+}
+
+html.ascii[data-ascii-palette="amber"] {
+  --ascii-bg: #0c0905;
+  --ascii-surface: #151008;
+  --ascii-hover: #21190c;
+  --ascii-ink-strong: #fef3c7;
+  --ascii-ink: #fcd34d;
+  --ascii-ink-muted: #d99b26;
+  --ascii-ink-faint: #785012;
+  --ascii-border: rgba(251, 191, 36, 0.34);
+  --ascii-border-subtle: rgba(251, 191, 36, 0.16);
+  --ascii-accent: #fbbf24;
+  --ascii-accent-ink: #0c0905;
+  --ascii-accent-soft: rgba(251, 191, 36, 0.14);
+  --ascii-scanline: rgba(251, 191, 36, 0.025);
+  --ascii-success: #fcd34d;
+}
+
+html.ascii[data-ascii-palette="ice"] {
+  --ascii-bg: #060a10;
+  --ascii-surface: #0b121c;
+  --ascii-hover: #132030;
+  --ascii-ink-strong: #f0f9ff;
+  --ascii-ink: #bae6fd;
+  --ascii-ink-muted: #7dd3fc;
+  --ascii-ink-faint: #335570;
+  --ascii-border: rgba(125, 211, 252, 0.34);
+  --ascii-border-subtle: rgba(125, 211, 252, 0.16);
+  --ascii-accent: #7dd3fc;
+  --ascii-accent-ink: #060a10;
+  --ascii-accent-soft: rgba(125, 211, 252, 0.14);
+  --ascii-scanline: rgba(125, 211, 252, 0.024);
+  --ascii-success: #bae6fd;
+}
+
+html.ascii[data-ascii-palette="phosphor"] {
+  --ascii-bg: #050a07;
+  --ascii-surface: #08120c;
+  --ascii-hover: #0e2116;
+  --ascii-ink-strong: #d1fae5;
+  --ascii-ink: #6ee7b7;
+  --ascii-ink-muted: #34d399;
+  --ascii-ink-faint: #14532d;
+  --ascii-border: rgba(110, 231, 183, 0.34);
+  --ascii-border-subtle: rgba(110, 231, 183, 0.16);
+  --ascii-accent: #34d399;
+  --ascii-accent-ink: #050a07;
+  --ascii-accent-soft: rgba(52, 211, 153, 0.15);
+  --ascii-scanline: rgba(52, 211, 153, 0.025);
+  --ascii-success: #6ee7b7;
+}
+
+html.ascii[data-ascii-palette="paper"] {
+  color-scheme: light;
+  --ascii-bg: #f5f5f3;
+  --ascii-surface: #ffffff;
+  --ascii-hover: #eaeae6;
+  --ascii-ink-strong: #111113;
+  --ascii-ink: #27272a;
+  --ascii-ink-muted: #52525b;
+  --ascii-ink-faint: #a1a1aa;
+  --ascii-border: rgba(24, 24, 27, 0.32);
+  --ascii-border-subtle: rgba(24, 24, 27, 0.14);
+  --ascii-accent: #18181b;
+  --ascii-accent-ink: #ffffff;
+  --ascii-accent-soft: rgba(24, 24, 27, 0.08);
+  --ascii-scanline: rgba(0, 0, 0, 0.018);
+  --ascii-danger: #b91c1c;
+  --ascii-warning: #b45309;
+  --ascii-success: #15803d;
+}
+
+html.ascii body {
+  font-family: var(--font-mono);
+  background-color: var(--ascii-bg);
+  color: var(--ascii-ink);
+}
+
+html.ascii h1,
+html.ascii h2,
+html.ascii h3,
+html.ascii h4,
+html.ascii button,
+html.ascii input,
+html.ascii select,
+html.ascii textarea {
+  font-family: var(--font-mono);
+}
+
+/* Crisp sharp corners and terminal aesthetic in ASCII mode */
+html.ascii [data-ascii-surface="card"],
+html.ascii [data-ascii-surface="panel"] {
+  border-radius: 0px;
+  border-style: dashed;
+  border-color: var(--ascii-border);
+  background-color: var(--ascii-surface);
+  box-shadow: none;
+}
+
+/* Subtle scanlines overlay using active ASCII palette tint */
+.ascii-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    var(--ascii-scanline, rgba(255, 255, 255, 0.02)) 0px,
+    var(--ascii-scanline, rgba(255, 255, 255, 0.02)) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+@keyframes ascii-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.animate-ascii-cursor {
+  animation: ascii-blink 1s steps(1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "name": "EAY Scrapy",
+  "description": "Clean-architecture React dashboard for running and browsing the eay-engine-scraper engine — articles, source recipes, on-demand scraping, crawl jobs, queue monitoring, and engine settings.",
+  "requestFramePermissions": []
+}
